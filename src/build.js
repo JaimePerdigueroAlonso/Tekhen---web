@@ -51,7 +51,7 @@ output('watches','catalog','All watches','Explore all Tekhen Paris watches by co
 const disclosure=(name,body)=>`<details><summary>${name}${icon('plus')}</summary>${body}</details>`
 const finishes={Black:'#151515',Grey:'#525252',Blue:'#0b315d',Green:'#888459',Pink:'#eac6c2',White:'#fafafa'}
 for(const m of models){
- const e=m.series==='E616',hasSize=!e
+ const e=m.series==='E616',hasSize=m.size!==m.defaultSize
  const back=e?'e':m.id==='R831j'?'j':'r'
  const detail=['black','grey','blue','green','rose'].includes(m.detail)
  const spec=[
@@ -77,8 +77,8 @@ ${m.id==='R831P'?`<button aria-label="On the wrist" aria-pressed="false">${pic('
  <div class="info"><div class="label">${m.series} Collection</div><h1>${m.id}</h1>
  <div class="price">€${m.price}</div>
  <div class="choices">Dial <strong>${m.color}${m.color==='Blue'?(m.id==='R831j'?' · Five-link bracelet':' · Three-link bracelet'):''}</strong>
- <div>${variants.map(a=>`<a href="${a.id}.html" aria-label="${a.color} ${a.id}" title="${a.color} · ${a.id}" style="--finish:${finishes[a.color]}" ${a.id===m.id?'aria-current="page"':''}>${a.color==='Blue'?' <span>'+a.id+'</span>':''}</a>`).join('')}</div></div>
- <div class="sizes" id="size">Case size ${hasSize?[36,40].map(mm=>`<button aria-pressed="${m.defaultSize===mm}" data-size="${mm}">${mm} mm</button>`).join(''):'<strong>'+m.size+' mm</strong>'}</div>
+ <div>${variants.map(a=>`<a href="${a.id}.html" data-mm="${a.size}" aria-label="${a.color} ${a.id}" title="${a.color} · ${a.id}" style="--finish:${finishes[a.color]}" ${a.id===m.id?'aria-current="page"':''}>${a.color==='Blue'?' <span>'+a.id+'</span>':''}</a>`).join('')}</div></div>
+ <div class="sizes" id="size" data-default="${m.defaultSize}">Case size ${hasSize?[36,40].map(mm=>`<button aria-pressed="${m.defaultSize===mm}" data-size="${mm}">${mm} mm</button>`).join(''):'<strong>'+m.size+' mm</strong>'}</div>
  ${link(dest,'Check availability','btn dark inquire')}
  ${disclosure('Specifications',`<dl>${spec.map(([k,v])=>`<div><dt>${k}</dt><dd${k==='Diameter'||(k==='Crystal'&&m.sizedPhotos)?' data-spec="'+k+'"':''}>${v}</dd></div>`).join('')}</dl>`)}
  ${disclosure('Assembly and delivery','<p>We assemble each watch by hand and test its accuracy and water resistance. Allow 2 to 4 weeks for delivery. We’ll confirm availability, timing and shipping details by email.</p>')}

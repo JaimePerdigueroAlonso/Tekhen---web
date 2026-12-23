@@ -7,7 +7,7 @@ export const models=[
   ['R831W','White',40,'ChatGPTImageJun1_2026_06_57_21PM.png?v=1789583279','atelier'],
   ['R831P','Pink',36,'ChatGPT_Image_Jun_1_2026_06_39_51_PM.png?v=1789583283','rose']
 ].map(([id,color,size,path,detail])=>({
-  id,color,defaultSize:size,size:id.startsWith('R831')?'36 / 40':size,detail,series:id.slice(0,4),price:id.startsWith('E')?360:320,
+  id,color,defaultSize:size,size:id.startsWith('R831')&&id!=='R831P'?'36 / 40':size,detail,series:id.slice(0,4),price:id.startsWith('E')?360:320,
   secondsHand:id.startsWith('E616')?'Gold':'Silver',
   sizedPhotos:['R831V','R831W'].includes(id),
   original:'https://tekhen.es/cdn/shop/files/'+path+'&width=1000'

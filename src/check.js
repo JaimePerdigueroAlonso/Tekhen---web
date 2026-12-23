@@ -28,7 +28,11 @@ const contact=readFileSync('dist/contact.html','utf8')
 for(const m of models){
   assert.ok(files.includes(m.id+'.html'))
   const product=readFileSync('dist/'+m.id+'.html','utf8')
-  if(m.series==='R831'){
+  if(m.id==='R831P'){
+    assert.doesNotMatch(product,/data-size=/)
+    assert.match(product,/Case size <strong>36 mm<\/strong>/)
+    assert.doesNotMatch(contact,/R831P-40/)
+  }else if(m.series==='R831'){
     assert.deepEqual([...product.matchAll(/data-size="(\d+)"/g)].map(x=>x[1]),['36','40'])
     for(const [,path] of product.matchAll(/data-front\d+="([^"]+)"/g))assert.ok(existsSync('dist/'+path))
   }

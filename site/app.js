@@ -134,9 +134,9 @@ if($('.catalog')){
    const key=filters.some(b=>b.dataset.filter===f)?f:'all'
    filters.forEach(btn=>btn.setAttribute('aria-pressed',String(key===btn.dataset.filter)))
    all('.card').forEach(c=>{
-     const dual=c.dataset.series==='R831'
-     c.hidden=![c.dataset.series,'all','him'].includes(key)&&!(dual&&key==='her')
-     if(!dual)return
+     const available=c.dataset.mm.split(' / ')
+     c.hidden=key==='him'?!available.includes('40'):key==='her'?!available.includes('36'):!['all',c.dataset.series].includes(key)
+     if(available.length===1)return
      const mm=key==='her'?'36':key==='him'?'40':c.dataset.default
      setSize(c.querySelector('a'),mm)
      showFront(c.querySelector('img'),mm)
@@ -180,15 +180,25 @@ if($('.gallery')){
   $('#zoom').showModal()
  }
  $('#zoom div').onclick=()=>$('#zoom').close()
+ function updateVariants(mm){
+  all('.choices a,.related [data-series="R831"]').forEach(item=>{
+   const available=item.dataset.mm.split(' / ')
+   item.hidden=!available.includes(mm)
+   if(available.length>1)setSize(item.querySelector('a')||item,mm)
+  })
+  all('.related img[data-front36]').forEach(img=>showFront(img,mm))
+ }
  const sizes=all('[data-size]')
+ if(!sizes.length)updateVariants($('#size').dataset.default)
  if(sizes.length){
   function selectSize(mm){
    sizes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===mm)))
    $('[data-spec="Diameter"]').textContent=mm+' mm'
    const crystal=$('[data-spec="Crystal"]')
    if(crystal)crystal.textContent=mm==='36'?'Sapphire':'Sapphire with mineral date magnifier'
-   all('.gallery img[data-front36],.related img[data-front36]').forEach(img=>showFront(img,mm))
-   all('.info a[href*="contact.html"],.choices a,.related [data-series="R831"] a').forEach(a=>setSize(a,mm))
+   all('.gallery img[data-front36]').forEach(img=>showFront(img,mm))
+   updateVariants(mm)
+   all('.info a[href*="contact.html"]').forEach(a=>setSize(a,mm))
   }
   const requested=new URLSearchParams(route.search).get('mm')
   selectSize(sizes.some(b=>b.dataset.size===requested)?requested:$('#size [aria-pressed="true"]').dataset.size)
