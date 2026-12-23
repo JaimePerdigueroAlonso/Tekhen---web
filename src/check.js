@@ -15,7 +15,7 @@ for(const file of files){
   if(model)assert.ok(html.includes('<div class="price">\u20ac'+model.price+'</div>'))
   else assert.doesNotMatch(html,/\u20ac/)
   assert.doesNotMatch(html.match(/<div class="matches">[\s\S]*?<\/dialog>/)?.[0]||'',/\u20ac/)
-  assert.equal((html.match(/<h1>/g)||[]).length,1,file+' necesita un único h1')
+  assert.equal((html.match(/<h1(?:\s[^>]*)?>/g)||[]).length,1,file+' necesita un único h1')
   for(const [,url] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
     if(url.startsWith('mailto:') || url==='https://www.instagram.com/tekhenparis/')continue
     if(url.startsWith('#'))assert.ok(html.includes('id="'+url.slice(1)+'"'),file+' → '+url)

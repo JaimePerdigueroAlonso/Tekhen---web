@@ -44,7 +44,7 @@ output('index','home','Hand-assembled automatic watches','Discover the E616 and 
   ${link('story.html','Our story','line more')}
 </section>`)
 const filters=[['all','All'],['him','For him'],['her','For her'],['E616','E616'],['R831','R831']]
-output('watches','catalog','All watches','Explore all nine Tekhen Paris watches by collection or style.',`<section class="wrap listing"><h1>Watches</h1>
+output('watches','catalog','All watches','Explore all nine Tekhen Paris watches by collection or style.',`<section class="wrap listing" aria-label="Watch catalogue"><h1 class="sr-only">Watches</h1>
 <div role="group" aria-label="Filter watches" class="filters">${filters.map(([id,name])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${name}</button>`).join('')}</div>
 <div class="grid">${models.map(card).join('')}</div></section>`)
 
@@ -54,7 +54,6 @@ for(const m of models){
  const e=m.series==='E616',hasSize=m.id==='R831'
  const back=e?'e':m.id==='R831j'?'j':'r'
  const detail=['black','grey','blue','green','rose'].includes(m.detail)
- const desc=e?`A diving bezel frames the ${m.color.toLowerCase()} dial. The inscription “Protected by faith” draws on the image of faith as a shield in Ephesians 6:16.`:`Below the hands, the ${m.color.toLowerCase()} dial carries a question from Romans 8:31. “If God is for us, who can be against us?”`
  const spec=[
    ['Movement','TMI NH35A automatic'],['Case','Stainless steel'],['Diameter',m.size+' mm'],
    ['Hour and minute hands','Silver'],['Seconds hand',m.secondsHand],
@@ -70,14 +69,13 @@ for(const m of models){
  <div class="gallery">
  <button class="stage" aria-label="Enlarge image">${productImg(m,true)}${icon('zoom')}</button>
  <div class="thumbs"><button aria-label="Front view" aria-pressed="true">${productImg(m)}</button>
- ${local(m)?'':'<button aria-label="Dial detail" aria-pressed="false"><img class="macro" src="media/'+m.id+'-preview.webp" alt="'+m.id+' dial with a '+m.secondsHand.toLowerCase()+' seconds hand" loading="lazy"></button>'}
  <button aria-label="Back view" aria-pressed="false"><img class="pack" src="media/reverso-${back}.webp" alt="Case back and bracelet of the ${m.id}" loading="lazy"></button>
- ${detail?`<button aria-label="Watch in detail" aria-pressed="false">${pic(m.detail,'Tekhen '+m.id)}</button>`:''}
- <button aria-label="Movement" aria-pressed="false">${pic('rotor','Close-up of an automatic movement')}</button></div>
- <small class="note">Studio views are AI-generated. Please ask us for photographs of the watch before ordering.</small>
+ ${m.id==='R831'?`<button aria-label="Watch in detail" aria-pressed="false">${pic('blue','Blue R831')}</button>`:''}
+ ${m.id==='R831mp'?`<button aria-label="On the wrist" aria-pressed="false">${pic('portrait','Model wearing the pink R831')}</button>`:''}
+ </div>
  </div>
  <div class="info"><div class="label">${m.series} Collection</div><h1>${m.id}</h1>
- <div class="price">€${m.price}</div><p>${desc}</p>
+ <div class="price">€${m.price}</div>
  <div class="choices">Dial <strong>${m.color}${m.color==='Blue'?(m.id==='R831j'?' · Five-link bracelet':' · Three-link bracelet'):''}</strong>
  <div>${variants.map(a=>`<a href="${a.id}.html" aria-label="${a.color} ${a.id}" title="${a.color} · ${a.id}" style="--finish:${finishes[a.color]}" ${a.id===m.id?'aria-current="page"':''}>${a.color==='Blue'?' <span>'+a.id+'</span>':''}</a>`).join('')}</div></div>
  <div class="sizes" id="size">Case size ${hasSize?'<button aria-pressed="true" data-size="36">36 mm</button><button aria-pressed="false" data-size="40">40 mm</button>':'<strong>'+m.size+' mm</strong>'}</div>

@@ -1,6 +1,7 @@
 *{box-sizing:border-box}
 :root{--ink:#19191b;--muted:#626268;--paper:#fff;--pad:max(7vw,(100vw - 1440px)/2);--gap:clamp(72px,9vw,162px);--serif:'Times New Roman',Times,serif;--rule:1px solid #e6e6e8;--head:84px;--ease:cubic-bezier(.22,.61,.36,1);color:var(--ink);background:white;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 body,h1,h2,h3,p,figure{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 a,button,input,textarea,select{font:inherit;color:inherit}
 button,input,textarea,select{border:0;background:none;border-radius:0;padding:0}
 button,a{cursor:pointer;touch-action:manipulation;text-decoration:none}
