@@ -1,0 +1,16 @@
+{
+  "name": "tekhen-paris",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/build.js && node src/check.js",
+    "dev": "node src/server.js",
+    "build": "node src/build.js",
+    "preview": "node src/server.js --preview",
+    "photos": "node src/photos.js",
+    "portable": "node src/build.js && node src/check.js && node src/portable.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

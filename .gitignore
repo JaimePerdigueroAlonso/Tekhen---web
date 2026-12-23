@@ -1,0 +1,9 @@
+node_modules/
+.preview/
+imagenes/
+NOTAS_WEB.md
+*.log
+.DS_Store
+Thumbs.db
+.env*
+
