@@ -55,7 +55,7 @@ for(const m of models){
  const back=e?'e':m.id==='R831j'?'j':'r'
  const detail=['black','grey','blue','green','rose'].includes(m.detail)
  const spec=[
-   ['Movement','TMI NH35A automatic'],['Case','Stainless steel'],['Diameter',m.defaultSize+' mm'],
+   ['Movement','TMI NH35A automatic'],['Case','904L stainless steel'],['Diameter',m.defaultSize+' mm'],
    ['Hour and minute hands','Silver'],['Seconds hand',m.secondsHand],
    ['Crystal',m.id==='R831P'?'Sapphire':'Sapphire with mineral date magnifier'],['Water resistance','20 ATM / 20 bar']
  ]
@@ -82,7 +82,8 @@ ${m.id==='R831P'?`<button aria-label="On the wrist" aria-pressed="false">${pic('
  ${link(dest,'Check availability','btn dark inquire')}
  ${disclosure('Specifications',`<dl>${spec.map(([k,v])=>`<div><dt>${k}</dt><dd${k==='Diameter'||(k==='Crystal'&&m.sizedPhotos)?' data-spec="'+k+'"':''}>${v}</dd></div>`).join('')}</dl>`)}
  ${disclosure('Assembly and delivery','<p>We assemble each watch by hand and test its accuracy and water resistance. Allow 2 to 4 weeks for delivery. We’ll confirm availability, timing and shipping details by email.</p>')}
- ${disclosure('Warranty and returns','<p>For warranty questions or returns, please send us your watch reference and delivery date.</p>'+link(dest,'Contact us'))}
+ ${disclosure('Warranty and returns',`<p><strong>Two-year warranty</strong><br>Tekhen Paris offers a two-year commercial warranty from delivery. Your statutory rights remain unchanged. In Spain, consumers have a three-year legal guarantee on new watches.</p>
+ <p><strong>Free returns within 14 days</strong><br>Contact us within 14 calendar days of receiving your watch to request a return. We cover return shipping.</p>`+link(dest,'Contact us'))}
  </div></section><section class="wrap related">${heading('More watches')}<div class="grid">${related.map(card).join('')}</div></section>`)
 }
 const stages=[

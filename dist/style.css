@@ -227,6 +227,8 @@ summary::-webkit-details-marker{display:none}
 summary svg{width:16px;transition:transform .35s}
 details[open] svg{transform:rotate(45deg)}
 details p,details .line{font-size:15px}
+details p+p{margin-top:16px}
+details p strong{color:var(--ink);font-weight:500}
 dl{margin:0;color:var(--muted)}
 dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px}
 dd{margin:0;text-align:right;color:var(--ink)}
