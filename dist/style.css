@@ -132,10 +132,10 @@ figure{overflow:hidden;border-radius:clamp(16px,1.7vw,30px)}
 .cover>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:start;padding:var(--pad);background:linear-gradient(90deg,#000a,transparent 85%)}
 .cover h1{font-size:clamp(60px,7vw,130px);max-width:11em;margin-bottom:0}
 .editorial .cover>div{justify-content:end;background:linear-gradient(transparent 25%,#000b)}
-.listing{text-align:center;min-height:70vh}
+.wrap.listing{padding-top:clamp(12px,2vw,24px);text-align:center;min-height:70vh}
 .listing .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(50px,5.5vw,100px) auto 0}
 .listing .paper{height:clamp(285px,28vw,465px)}
-.filters{display:inline-flex;justify-content:center;gap:4px;margin:32px auto 0;padding:4px;background:#f5f5f7;border-radius:30px}
+.filters{display:inline-flex;justify-content:center;gap:4px;margin:0 auto;padding:4px;background:#f5f5f7;border-radius:30px}
 .filters button{padding:0 22px;min-height:40px;border-radius:24px;color:var(--muted);font-size:14px;transition:.3s}
 .filters button[aria-pressed=false]:hover{color:black}
 .filters [aria-pressed=true]{color:white;background:#1d1d1f}
@@ -323,7 +323,7 @@ form .btn{margin:0}
  .feature p{margin-bottom:12px}
  .cover{height:65svh;min-height:430px}
  .cover h1,.cover h2{font-size:clamp(45px,12vw,72px)}
- .filters{max-width:100%;gap:0;margin-top:24px;padding:3px}
+ .filters{max-width:100%;gap:0;padding:3px}
  .filters button{font-size:clamp(12px,3.3vw,14px);padding:0 clamp(8px,2.5vw,16px);white-space:nowrap}
  .listing h1{font-size:46px}
  .listing .grid{margin-top:42px}
