@@ -11,7 +11,7 @@ English edition of the static watch catalogue. Node.js 22 or newer generates all
 
 ## Editing the site
 
-- `src/models.js` holds the nine references, prices, colours, sizes, contact address and legacy image URLs.
+- `src/models.js` holds the seven references, prices, colours, sizes, contact address and legacy image URLs.
 - `src/build.js` generates the home page, catalogue, product pages, workshop, story, contact and privacy pages. `src/layout.js` contains shared components, navigation, footer and metadata.
 - `site/style.css` and `site/app.js` control layout, galleries, search, filters, size selection and email drafts.
 - The home collection, catalogue and related watches show clickable images only. Prices appear on individual product pages.

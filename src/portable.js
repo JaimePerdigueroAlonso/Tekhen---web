@@ -13,6 +13,7 @@ const images={}, pages={}
 for(const file of readdirSync('dist').filter(f=>f.endsWith('.html'))){
   const html=read(file)
   const [,kind,content]=html.match(/<body class="([^"]+)">([\s\S]*)<\/body>/)
+  for(const [,path] of content.matchAll(/data-front\d+=["]([^"]+)["]/g))images[path]??=data(path)
   const body=content.replace(/ (srcset|sizes)="[^"]*"/g,'')
     .replace(/ src="([^"]+)"/g,(_,path)=>{
       images[path]??=data(path)
@@ -51,7 +52,7 @@ function navigateOffline(pages,images){
     }
     document.body.className=page.kind
     document.title=page.title
-    cleanup=startTekhen(route,true)
+    cleanup=startTekhen(route,true,images)
     window.scrollTo({top:0,behavior:'instant'})
   }
   document.addEventListener('click',event=>{

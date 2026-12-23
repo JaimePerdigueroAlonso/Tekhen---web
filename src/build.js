@@ -14,7 +14,7 @@ const hero=`<section class="hero" aria-roledescription="carousel" aria-label="Wa
 <div class="bar"><div class="progress"><span>01</span><i></i>02</div>
 </div></section>`
 const heading=(title,label='View all')=>`<div class="heading"><h2>${title}</h2>${link('watches.html',label)}</div>`
-const bestSellers=['E616b','R831','R831mp','E616g'].map(id=>models.find(model=>model.id===id))
+const bestSellers=['E616b','R831','R831P','E616g'].map(id=>models.find(model=>model.id===id))
 const selection=`<section class="wrap selection" id="collection">
 ${heading('Our Selection','Explore watches')}
 <div class="rail" aria-label="Our Selection" role="group">${bestSellers.map(card).join('')}</div>
@@ -44,24 +44,24 @@ output('index','home','Hand-assembled automatic watches','Discover the E616 and 
   ${link('story.html','Our story','line more')}
 </section>`)
 const filters=[['all','All'],['him','For him'],['her','For her'],['E616','E616'],['R831','R831']]
-output('watches','catalog','All watches','Explore all nine Tekhen Paris watches by collection or style.',`<section class="wrap listing" aria-label="Watch catalogue"><h1 class="sr-only">Watches</h1>
+output('watches','catalog','All watches','Explore all Tekhen Paris watches by collection or style.',`<section class="wrap listing" aria-label="Watch catalogue"><h1 class="sr-only">Watches</h1>
 <div role="group" aria-label="Filter watches" class="filters">${filters.map(([id,name])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${name}</button>`).join('')}</div>
 <div class="grid">${models.map(card).join('')}</div></section>`)
 
 const disclosure=(name,body)=>`<details><summary>${name}${icon('plus')}</summary>${body}</details>`
 const finishes={Black:'#151515',Grey:'#525252',Blue:'#0b315d',Green:'#888459',Pink:'#eac6c2',White:'#fafafa'}
 for(const m of models){
- const e=m.series==='E616',hasSize=m.id==='R831'
+ const e=m.series==='E616',hasSize=!e
  const back=e?'e':m.id==='R831j'?'j':'r'
  const detail=['black','grey','blue','green','rose'].includes(m.detail)
  const spec=[
-   ['Movement','TMI NH35A automatic'],['Case','Stainless steel'],['Diameter',m.size+' mm'],
+   ['Movement','TMI NH35A automatic'],['Case','Stainless steel'],['Diameter',m.defaultSize+' mm'],
    ['Hour and minute hands','Silver'],['Seconds hand',m.secondsHand],
-   ['Crystal',m.type==='her'?'Sapphire':'Sapphire with mineral date magnifier'],['Water resistance','20 ATM / 20 bar']
+   ['Crystal',m.id==='R831P'?'Sapphire':'Sapphire with mineral date magnifier'],['Water resistance','20 ATM / 20 bar']
  ]
- const dest='contact.html?model='+m.id+'&amp;mm='+(hasSize?36:m.size)
+ const dest='contact.html?model='+m.id+'&amp;mm='+m.defaultSize
  const related=models.filter(a=>a.id!==m.id).sort((a,b)=>Number(b.series===m.series)-Number(a.series===m.series)).slice(0,4)
- const variants=models.filter(a=>a.series===m.series&&a.type===m.type)
+ const variants=models.filter(a=>a.series===m.series)
  output(m.id,'product',m.id+' · '+m.color+' · '+m.size+' mm',`Tekhen ${m.id} automatic watch with a ${m.color.toLowerCase()} dial and sapphire crystal. Explore the details and enquire about availability.`,`
  <aside class="quick"><span>${m.id} · €${m.price}</span>${link(hasSize?'#size':dest,hasSize?'Choose size':'Enquire','btn dark')}</aside>
  <div class="crumb"><a href="watches.html">Watches</a> ${icon('chevron')} <a href="watches.html?f=${m.series}">${m.series} Collection</a></div>
@@ -70,17 +70,17 @@ for(const m of models){
  <button class="stage" aria-label="Enlarge image">${productImg(m,true)}${icon('zoom')}</button>
  <div class="thumbs"><button aria-label="Front view" aria-pressed="true">${productImg(m)}</button>
  <button aria-label="Back view" aria-pressed="false"><img class="pack" src="media/reverso-${back}.webp" alt="Case back and bracelet of the ${m.id}" loading="lazy"></button>
- ${m.id==='R831'?`<button aria-label="Watch in detail" aria-pressed="false">${pic('blue','Blue R831')}</button>`:''}
- ${m.id==='R831mp'?`<button aria-label="On the wrist" aria-pressed="false">${pic('portrait','Model wearing the pink R831')}</button>`:''}
+${m.id==='R831'?`<button aria-label="Watch in detail" aria-pressed="false">${pic('blue','Blue R831')}</button>`:''}
+${m.id==='R831P'?`<button aria-label="On the wrist" aria-pressed="false">${pic('portrait','Model wearing the pink R831')}</button>`:''}
  </div>
  </div>
  <div class="info"><div class="label">${m.series} Collection</div><h1>${m.id}</h1>
  <div class="price">€${m.price}</div>
  <div class="choices">Dial <strong>${m.color}${m.color==='Blue'?(m.id==='R831j'?' · Five-link bracelet':' · Three-link bracelet'):''}</strong>
  <div>${variants.map(a=>`<a href="${a.id}.html" aria-label="${a.color} ${a.id}" title="${a.color} · ${a.id}" style="--finish:${finishes[a.color]}" ${a.id===m.id?'aria-current="page"':''}>${a.color==='Blue'?' <span>'+a.id+'</span>':''}</a>`).join('')}</div></div>
- <div class="sizes" id="size">Case size ${hasSize?'<button aria-pressed="true" data-size="36">36 mm</button><button aria-pressed="false" data-size="40">40 mm</button>':'<strong>'+m.size+' mm</strong>'}</div>
+ <div class="sizes" id="size">Case size ${hasSize?[36,40].map(mm=>`<button aria-pressed="${m.defaultSize===mm}" data-size="${mm}">${mm} mm</button>`).join(''):'<strong>'+m.size+' mm</strong>'}</div>
  ${link(dest,'Check availability','btn dark inquire')}
- ${disclosure('Specifications',`<dl>${spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`)}
+ ${disclosure('Specifications',`<dl>${spec.map(([k,v])=>`<div><dt>${k}</dt><dd${k==='Diameter'||(k==='Crystal'&&m.sizedPhotos)?' data-spec="'+k+'"':''}>${v}</dd></div>`).join('')}</dl>`)}
  ${disclosure('Assembly and delivery','<p>We assemble each watch by hand and test its accuracy and water resistance. Allow 2 to 4 weeks for delivery. We’ll confirm availability, timing and shipping details by email.</p>')}
  ${disclosure('Warranty and returns','<p>For warranty questions or returns, please send us your watch reference and delivery date.</p>'+link(dest,'Contact us'))}
  </div></section><section class="wrap related">${heading('More watches')}<div class="grid">${related.map(card).join('')}</div></section>`)

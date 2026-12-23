@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 const files = readdirSync('dist').filter(f=>f.endsWith('.html'))
 for(const file of files){
   const html=readFileSync('dist/'+file,'utf8')
+  assert.doesNotMatch(html,/R831m[pvw]/i)
   assert.ok(html.includes('<html lang="en">'))
   assert.doesNotMatch(html,/data-save|favoritos|tekhen-favorites|aria-label="Cerrar"/)
   assert.doesNotMatch(html,/class="caption"/)
@@ -27,6 +28,10 @@ const contact=readFileSync('dist/contact.html','utf8')
 for(const m of models){
   assert.ok(files.includes(m.id+'.html'))
   const product=readFileSync('dist/'+m.id+'.html','utf8')
+  if(m.series==='R831'){
+    assert.deepEqual([...product.matchAll(/data-size="(\d+)"/g)].map(x=>x[1]),['36','40'])
+    for(const [,path] of product.matchAll(/data-front\d+="([^"]+)"/g))assert.ok(existsSync('dist/'+path))
+  }
   const back=m.series==='E616'?'e':m.id==='R831j'?'j':'r'
   assert.ok(product.includes('src="media/reverso-'+back+'.webp"'),m.id+' reverso')
   const finish=m.series==='R831'?'Silver':'Gold'

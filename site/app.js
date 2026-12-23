@@ -1,4 +1,4 @@
-function startTekhen(route=location, portable=false){
+function startTekhen(route=location, portable=false,images={}){
 const events=new AbortController()
 let observer
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
@@ -117,6 +117,15 @@ if(rail){
    if(dragged && e.detail)e.preventDefault()
  }
 }
+function setSize(link,mm){
+ const url=portable?new URL(link.hash.slice(1),'https://preview.invalid'):new URL(link.href)
+ url.searchParams.set('mm',mm)
+ link.href=portable?'#'+url.pathname+url.search:url.href
+}
+function showFront(img,mm){
+ const path=img.dataset['front'+mm]
+ if(path)img.src=portable?images[path]:path
+}
 if($('.catalog')){
  const filters=all('[data-filter]')
  function filter(){
@@ -124,7 +133,14 @@ if($('.catalog')){
    const f=params.get('f')
    const key=filters.some(b=>b.dataset.filter===f)?f:'all'
    filters.forEach(btn=>btn.setAttribute('aria-pressed',String(key===btn.dataset.filter)))
-   all('.card').forEach(c=>c.hidden=![c.dataset.type,c.dataset.series,'all'].includes(key))
+   all('.card').forEach(c=>{
+     const dual=c.dataset.series==='R831'
+     c.hidden=![c.dataset.series,'all','him'].includes(key)&&!(dual&&key==='her')
+     if(!dual)return
+     const mm=key==='her'?'36':key==='him'?'40':c.dataset.default
+     setSize(c.querySelector('a'),mm)
+     showFront(c.querySelector('img'),mm)
+   })
  }
  filters.forEach(b=>b.onclick=()=>{
    const query=b.dataset.filter==='all'?'':'?f='+b.dataset.filter
@@ -164,12 +180,25 @@ if($('.gallery')){
   $('#zoom').showModal()
  }
  $('#zoom div').onclick=()=>$('#zoom').close()
- all('[data-size]').forEach(button=>button.onclick=()=>{
-  all('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-  const target=portable?new URL($('.inquire').hash.slice(1),'https://preview.invalid'):new URL($('.inquire').href)
-  target.searchParams.set('mm',button.dataset.size)
-  all('.info a[href*="contact.html"]').forEach(a=>a.href=portable?'#'+target.pathname+target.search:target.href)
- })
+ const sizes=all('[data-size]')
+ if(sizes.length){
+  function selectSize(mm){
+   sizes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===mm)))
+   $('[data-spec="Diameter"]').textContent=mm+' mm'
+   const crystal=$('[data-spec="Crystal"]')
+   if(crystal)crystal.textContent=mm==='36'?'Sapphire':'Sapphire with mineral date magnifier'
+   all('.gallery img[data-front36],.related img[data-front36]').forEach(img=>showFront(img,mm))
+   all('.info a[href*="contact.html"],.choices a,.related [data-series="R831"] a').forEach(a=>setSize(a,mm))
+  }
+  const requested=new URLSearchParams(route.search).get('mm')
+  selectSize(sizes.some(b=>b.dataset.size===requested)?requested:$('#size [aria-pressed="true"]').dataset.size)
+  sizes.forEach(b=>b.onclick=()=>{
+   selectSize(b.dataset.size)
+   const url=new URL(portable?location.hash.slice(1):location.href,'https://preview.invalid')
+   url.searchParams.set('mm',b.dataset.size)
+   history.replaceState(null,'',portable?'#'+url.pathname+url.search:url.href)
+  })
+ }
 }
 if($('#inquiry')){
  const form=$('#inquiry'),select=form.elements.model,msg=form.elements.message
