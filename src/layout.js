@@ -28,11 +28,12 @@ ${logo}
 <div class="tools"><a class="desktop" href="story.html">Our story</a><a class="desktop" href="contact.html">Contact</a><button aria-label="Search" data-open="search">${icon('search')}</button></div></header>`
 const nav=`<nav><a href="watches.html">All watches</a><a href="watches.html?f=him">For him</a><a href="watches.html?f=her">For her</a><a href="workshop.html">Workshop</a><a href="story.html">Our story</a><a href="contact.html">Contact</a></nav>`
 const close=`<button class="close" aria-label="Close" data-close>${icon('close')}</button>`
-const panels=`<dialog id="menu" aria-label="Menu">${close}${logo}${nav}</dialog>
+const fullLogo=cls=>`<a class="brand ${cls}" href="index.html" aria-label="Tekhen Paris home"><img src="media/tekhen-logo.png" alt="Tekhen Paris"></a>`
+const panels=`<dialog id="menu" aria-label="Menu">${close}${fullLogo("menu-brand")}${nav}</dialog>
 <dialog id="search" aria-label="Search watches">${close}<h2>Search</h2><input autofocus type="search" placeholder="Model, colour or case size" aria-label="Model, colour or case size">
 <div class="matches">${models.map(m=>`<a href="${m.id}.html" data-key="${m.color} ${String(m.size).split(' / ').join(' mm ')} mm">${productImg(m)}<div>${m.id}</div>${icon('chevron')}</a>`).join('')}</div><p hidden role="status">No matches. Try another colour or model.</p></dialog>
 <dialog id="zoom" aria-label="Enlarged image">${close}<div></div></dialog>`
-const footer=`<footer><div><a class="brand footer-brand" href="index.html" aria-label="Tekhen Paris home"><img src="media/tekhen-logo.png" alt="Tekhen Paris"></a>${nav}<div class="footer-contact"><a class="email" href="mailto:${email}">${email}</a><a class="social-link" href="https://www.instagram.com/tekhenparis/" target="_blank" rel="noopener noreferrer" aria-label="Tekhen Paris on Instagram">${icon('instagram')}</a></div></div><div><small>© ${new Date().getFullYear()} Tekhen Paris</small><a href="privacy.html">Privacy</a></div></footer>`
+const footer=`<footer><div>${fullLogo("footer-brand")}${nav}<div class="footer-contact"><a class="email" href="mailto:${email}">${email}</a><a class="social-link" href="https://www.instagram.com/tekhenparis/" target="_blank" rel="noopener noreferrer" aria-label="Tekhen Paris on Instagram">${icon('instagram')}</a></div></div><div><small>© ${new Date().getFullYear()} Tekhen Paris</small><a href="privacy.html">Privacy</a></div></footer>`
 export const page=(name,title,description,body)=>`<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | Tekhen Paris</title><meta name="description" content="${description}"><meta name="theme-color" content="${name==='home'?'#111111':'#ffffff'}">

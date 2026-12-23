@@ -155,7 +155,18 @@ dialog::backdrop{background:#0007;backdrop-filter:blur(7px)}
 dialog[open]{animation:show .3s}
 @keyframes show{from{opacity:0;transform:translateY(10px)}}
 .close{position:absolute;top:17px;right:18px;width:44px;z-index:2;border-radius:50%;background:#f4f4f5}
-#menu nav{display:grid;gap:22px;margin-top:52px;font-size:30px;letter-spacing:-.05em;line-height:1.2}
+#menu{width:min(360px,max(184px,54vw),100%);padding:calc(58px + env(safe-area-inset-top)) clamp(20px,6vw,42px) calc(24px + env(safe-area-inset-bottom))}
+#menu::backdrop{background:#10131a52;backdrop-filter:blur(2px)}
+#menu[open]{animation:menu-in .28s var(--ease)}
+@keyframes menu-in{from{transform:translateX(-100%)}}
+#menu .close{top:calc(6px + env(safe-area-inset-top));right:6px;background:none}
+#menu .menu-brand{display:block;width:clamp(88px,24vw,124px);padding:0;margin:0 auto}
+#menu .menu-brand img{height:auto}
+#menu nav{display:grid;margin-top:clamp(24px,5svh,48px);font-size:clamp(17px,4.6vw,22px);letter-spacing:-.025em;line-height:1.25}
+#menu nav a{display:flex;align-items:center;min-height:clamp(44px,6svh,56px)}
+#menu nav a:nth-child(4){border-top:var(--rule);margin-top:12px;padding-top:12px;box-sizing:content-box}
+#menu nav a:hover{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){#menu[open]{animation:none}}
 #search{margin-left:auto}
 #search input{padding:18px 0;width:100%;border-bottom:1px solid;margin-bottom:16px;font-size:16px}
 .matches a{display:flex;align-items:center;gap:18px;padding:12px 0;border-bottom:var(--rule)}
