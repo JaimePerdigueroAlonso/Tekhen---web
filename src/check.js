@@ -8,8 +8,10 @@ for(const file of files){
   assert.ok(html.includes('<html lang="en">'))
   assert.doesNotMatch(html,/data-save|favoritos|tekhen-favorites|aria-label="Cerrar"/)
   assert.doesNotMatch(html,/class="caption"/)
-  for(const [,body] of html.matchAll(/<article class="card"[^>]*>([\s\S]*?)<\/article>/g)){
-    assert.equal(body.replace(/<[^>]+>/g,'').trim(),'',file)
+  for(const [,id,body] of html.matchAll(/<article class="card" data-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)){
+    const watch=models.find(m=>m.id===id)
+    const sizes=String(watch.size).replace(' / ',' mm / ')+' mm'
+    assert.equal(body.replace(/<[^>]+>/g,'').trim(),file==='watches.html'?id+sizes:'',file+' '+id)
     assert.match(body,/<img class="pack"[^>]+alt="Tekhen [^"]+"/)
   }
   const model=models.find(m=>file===m.id+'.html')

@@ -20,8 +20,8 @@ export const link=(url,txt,cls='line')=>`<a href="${url}" class="${cls}">${txt} 
 export const local=m=>existsSync('site/productos/'+m.id+'.png')
 const front=(m,mm)=>'media/'+m.id+'-'+mm+'-preview.webp'
 export const productImg=(m,fast=false)=>`<img class="pack" ${m.sizedPhotos?`data-front36="${front(m,36)}" data-front40="${front(m,40)}"`:''} src="${m.sizedPhotos?front(m,m.defaultSize):local(m)?'productos/'+m.id+'.png':'media/'+m.id+'-preview.webp'}" alt="Tekhen ${m.id}, ${m.color.toLowerCase()} dial" ${fast?'fetchpriority="high"':'loading="lazy"'}>`
-export const card=m=>`<article class="card" data-id="${m.id}" data-mm="${m.size}" data-default="${m.defaultSize}" data-series="${m.series}">
-<a href="${m.id}.html"><div class="paper">${productImg(m)}</div></a></article>`
+export const card=(m,{catalog=false}={})=>`<article class="card" data-id="${m.id}" data-mm="${m.size}" data-default="${m.defaultSize}" data-series="${m.series}">
+<a href="${m.id}.html"><div class="paper">${productImg(m)}</div>${catalog?`<div class="watch-label">${m.id}<span>${String(m.size).split(" / ").map(mm=>mm+" mm").join(" / ")}</span></div>`:""}</a></article>`
 const header=`<a href="#main" class="skip">Skip to content</a><header>
 <div class="tools"><button data-open="menu" aria-label="Menu">${icon('menu')}</button><a class="desktop" href="watches.html">Watches</a><a class="desktop" href="workshop.html">Workshop</a></div>
 ${logo}

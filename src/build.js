@@ -46,7 +46,7 @@ output('index','home','Hand-assembled automatic watches','Discover the E616 and 
 const filters=[['all','All'],['him','For him'],['her','For her'],['E616','E616'],['R831','R831']]
 output('watches','catalog','All watches','Explore all Tekhen Paris watches by collection or style.',`<section class="wrap listing" aria-label="Watch catalogue"><h1 class="sr-only">Watches</h1>
 <div role="group" aria-label="Filter watches" class="filters">${filters.map(([id,name])=>`<button data-filter="${id}" aria-pressed="${id==='all'}">${name}</button>`).join('')}</div>
-<div class="grid">${models.map(card).join('')}</div></section>`)
+<div class="grid">${models.map(m=>card(m,{catalog:true})).join('')}</div></section>`)
 
 const disclosure=(name,body)=>`<details><summary>${name}${icon('plus')}</summary>${body}</details>`
 const finishes={Black:'#151515',Grey:'#525252',Blue:'#0b315d',Green:'#888459',Pink:'#eac6c2',White:'#fafafa'}
